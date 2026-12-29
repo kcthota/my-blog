@@ -1,0 +1,620 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="/favicon.ico" type="image/x-icon" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title data-rh="true">
+      How I Built My Own Personal Assistant - Krishna Thota
+    </title>
+    <meta
+      data-rh="true"
+      name="description"
+      content="The architecture, features, and background agents I set up to automate daily life and boost my productivity"
+    />
+
+    <script data-rh="true" type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "headline": "How I Built My Own Personal Assistant",
+        "datePublished": "2026-12-28",
+        "description": "The architecture, features, and background agents I set up to automate daily life and boost my productivity",
+        "author": {
+          "@type": "Person",
+          "name": "Krishna Thota",
+          "url": "https://kcthota.com"
+        },
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://kcthota.com/post/personal-assistant"
+        }
+      }
+    </script>
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title="RSS Feed for Krishna Thota"
+      href="/rss.xml"
+    />
+    <script src="/assets/theme.jdo3641y.js"></script>
+
+    <link rel="stylesheet" crossorigin href="/assets/index-BNlfhCIP.css" />
+  </head>
+
+  <body>
+    <div id="root">
+      <link
+        rel="preload"
+        as="image"
+        href="/images/personal-assistant/channels.jpg?vmw=800"
+      /><link
+        rel="preload"
+        as="image"
+        href="/images/personal-assistant/rain.jpg?vmw=600"
+      /><link
+        rel="preload"
+        as="image"
+        href="/images/personal-assistant/mcp.jpg?vmw=800"
+      /><link
+        rel="preload"
+        as="image"
+        href="/images/personal-assistant/usage.jpg?vmw=800"
+      /><link
+        rel="preload"
+        as="image"
+        href="/images/personal-assistant/subagents.jpg?vmw=800"
+      /><link
+        rel="preload"
+        as="image"
+        href="/images/personal-assistant/tradingagents.jpg?vmw=800"
+      />
+      <div class="app-wrapper container">
+        <div class="blog-container post-page-container">
+          <header class="main-header with-bottom-border">
+            <div class="header-title">
+              <h1 class="site-title">
+                <a href="/" data-discover="true">Krishna Thota</a>
+              </h1>
+            </div>
+            <div class="nav-container">
+              <nav class="top-nav">
+                <a href="/" data-discover="true"
+                  ><svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    class="lucide lucide-house"
+                    aria-hidden="true"
+                  >
+                    <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path>
+                    <path
+                      d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"
+                    ></path></svg
+                  ><span>Home</span></a
+                ><a href="/projects/" data-discover="true"
+                  ><svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    class="lucide lucide-folder-git2 lucide-folder-git-2"
+                    aria-hidden="true"
+                  >
+                    <path d="M18 19a5 5 0 0 1-5-5v8"></path>
+                    <path
+                      d="M9 20H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v5"
+                    ></path>
+                    <circle cx="13" cy="12" r="2"></circle>
+                    <circle cx="20" cy="19" r="2"></circle></svg
+                  ><span>Projects</span></a
+                >
+              </nav>
+              <div class="header-actions">
+                <button class="theme-toggle" aria-label="Toggle theme">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    class="lucide lucide-moon"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"
+                    ></path>
+                  </svg></button
+                ><button class="hamburger-menu" aria-label="Toggle menu">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    class="lucide lucide-menu"
+                    aria-hidden="true"
+                  >
+                    <path d="M4 5h16"></path>
+                    <path d="M4 12h16"></path>
+                    <path d="M4 19h16"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </header>
+          <div class="post-layout">
+            <main class="post-main">
+              <header>
+                <h1>How I Built My Own Personal Assistant</h1>
+                <div class="meta"><span>December 28, 2026</span></div>
+              </header>
+              <div class="markdown-content">
+                <p>
+                  I use coding agents like Antigravity and Claude every day, and
+                  they have completely changed how I build software. After
+                  missing a dentist appointment and constantly forgetting to
+                  take my supplements, I wanted to build a personal AI agent
+                  that could truly help me with my daily chores, reminders, and
+                  tasks.
+                </p>
+                <p>
+                  Coding agents operate in a structured world: git repositories,
+                  markdown specs, tests, and clearly defined architecture
+                  diagrams. Personal life has none of that neat structure.
+                  It&#x27;s full of ever-changing context, shifting personal
+                  dynamics, real-life events, and things with hard expiry dates
+                  - whether that&#x27;s a bill due date, a credit card perk
+                  about to expire, a trip coming up, or a habit I&#x27;m trying
+                  to keep alive. For a personal agent to be genuinely valuable,
+                  it has to understand me over time.
+                </p>
+                <p>
+                  I didn&#x27;t want an assistant that just makes restaurant
+                  reservations or connects to Google Calendar. I wanted a real
+                  sidekick: one unified assistant I completely own that builds
+                  and retains my personal context, works quietly in the
+                  background, is accessible via messaging, and enforces strict
+                  guardrails before taking real-world actions.
+                </p>
+                <p>
+                  Here is how I designed its architecture, the features I built
+                  into it, and the background agents that help me every day.
+                </p>
+                <h3>The Architecture</h3>
+                <p>
+                  The system is designed to be lightweight enough to run 24/7 on
+                  a single small server while still supporting real background
+                  automation.
+                </p>
+                <pre><div style="color:#f8f8f2;background:#282a36;text-shadow:0 1px rgba(0, 0, 0, 0.3);font-family:Consolas, Monaco, &#x27;Andale Mono&#x27;, &#x27;Ubuntu Mono&#x27;, monospace;text-align:left;white-space:pre;word-spacing:normal;word-break:normal;word-wrap:normal;line-height:1.5;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-hyphens:none;-moz-hyphens:none;-ms-hyphens:none;hyphens:none;padding:1em;margin:.5em 0;overflow:auto;border-radius:0.3em"><code class="language-text" style="white-space:pre;color:#f8f8f2;background:none;text-shadow:0 1px rgba(0, 0, 0, 0.3);font-family:Consolas, Monaco, &#x27;Andale Mono&#x27;, &#x27;Ubuntu Mono&#x27;, monospace;text-align:left;word-spacing:normal;word-break:normal;word-wrap:normal;line-height:1.5;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-hyphens:none;-moz-hyphens:none;-ms-hyphens:none;hyphens:none"><span>┌──────────────────────────────────────────────────────────┐
+</span>│                  Channels (Input / Output)               │
+<!-- -->│     Telegram  ·  Email  ·  Web App (PWA)  ·  Webhooks    │
+<!-- -->└────────────────────────────┬─────────────────────────────┘
+<!-- -->                             │
+<!-- -->┌────────────────────────────▼─────────────────────────────┐
+<!-- -->│             API Server  +  24/7 Background Worker        │
+<!-- -->│   · Reminders &amp; Habit Engine   · Scheduled Subagents     │
+<!-- -->│   · Vector Memory &amp; Docs       · Live Dashboards         │
+<!-- -->│   · Approval Gates &amp; Security  · Token Usage Tracking    │
+<!-- -->└────────────────────────────┬─────────────────────────────┘
+<!-- -->                             │
+<!-- -->┌────────────────────────────▼─────────────────────────────┐
+<!-- -->│                   Agent Brain (Goose)                    │
+<!-- -->│     Per-agent model selection with automatic fallback    │
+<!-- -->└────────────────────────────┬─────────────────────────────┘
+<!-- -->                             │
+<!-- -->┌────────────────────────────▼─────────────────────────────┐
+<!-- -->│                      External Tools                      │
+<!-- -->│   Monarch · Robinhood · DoorDash CLI · Google Calendar   │
+<!-- -->└──────────────────────────────────────────────────────────┘</code></div></pre>
+                <p>Four pieces make the whole thing work together:</p>
+                <p>
+                  <strong>Multiple Channels:</strong> Instead of forcing myself
+                  into one app, I can message the assistant from Telegram
+                  (including voice notes, photos, and PDFs), forward threads to
+                  its dedicated email inbox, or open an installable mobile web
+                  app.
+                </p>
+                <p>
+                  <img
+                    src="/images/personal-assistant/channels.jpg?vmw=800"
+                    alt="Channels"
+                    width="800"
+                    style="
+                      display: block;
+                      margin-left: auto;
+                      margin-right: auto;
+                      max-width: 100%;
+                      width: 800px;
+                    "
+                    node="[object Object]"
+                  />
+                </p>
+                <p>
+                  <strong>A 24/7 Background Worker:</strong> Alongside the main
+                  API server, a persistent worker handles scheduled checks,
+                  reminder delivery, escalations, and background agent runs-so
+                  things happen even when I&#x27;m not chatting.
+                </p>
+                <p>
+                  <strong>Flexible Agent Brain:</strong> Each task or background
+                  agent can use the right model for the job-a fast, low-cost
+                  model for routine checks and a stronger reasoning model for
+                  weekly reviews or complex agentic tasks. I have been using
+                  Gemini 4 Hydrogen and Gemini Neon in the recent times.
+                </p>
+                <p>
+                  <strong>External Tools:</strong> Using the Model Context
+                  Protocol (MCP) and trusted CLIs, the assistant connects to
+                  external services like Robinhood for brokerage, Monarch for
+                  expense tracking, and DoorDash CLI for placing food delivery
+                  orders, with support for OAuth.
+                </p>
+                <h3>Key Features</h3>
+                <h4>Proactive Reminders &amp; Habit Tracking</h4>
+                <p>
+                  Reminders arrive right in Telegram with one-tap Done and Skip
+                  buttons. Important tasks can escalate if ignored, a quick
+                  snooze silences non-urgent nudges for the day, and recurring
+                  routines track habit streaks automatically.
+                </p>
+                <p>
+                  Reminders can also be conditional: for example, a morning
+                  weather check only messages me if rain is actually in the
+                  forecast, and stays silent on clear days.
+                </p>
+                <p>
+                  <img
+                    src="/images/personal-assistant/rain.jpg?vmw=600"
+                    alt="Channels"
+                    width="600"
+                    style="
+                      display: block;
+                      margin-left: auto;
+                      margin-right: auto;
+                      max-width: 100%;
+                      width: 600px;
+                    "
+                    node="[object Object]"
+                  />
+                </p>
+                <h4>Long-Term Memory &amp; Knowledge Search</h4>
+                <p>
+                  The assistant remembers my preferences, goals, and ongoing
+                  context across conversations using vector search. I can also
+                  upload documents, notes, or itineraries into a personal
+                  knowledge base so it can search and reference them whenever
+                  needed.
+                </p>
+                <p>
+                  Each background agent also gets its own isolated memory so it
+                  remembers what it already alerted me about and never repeats
+                  the same notification twice.
+                </p>
+                <h4>Built-In Life-Ops Skills</h4>
+                <p>
+                  Beyond chat, I added structured tools for everyday logistics:
+                  tracking appointments, recurring bills, memory, and credit
+                  card benefits and expiration dates. All this functionality is
+                  accessible as stdio MCP tools backed by the same serving
+                  application and persistence.
+                </p>
+                <p>
+                  <img
+                    src="/images/personal-assistant/mcp.jpg?vmw=800"
+                    alt="MCP"
+                    width="800"
+                    style="
+                      display: block;
+                      margin-left: auto;
+                      margin-right: auto;
+                      max-width: 100%;
+                      width: 800px;
+                    "
+                    node="[object Object]"
+                  />
+                </p>
+                <h4>Guardrails &amp; Human-in-the-Loop Approvals</h4>
+                <p>
+                  To safely connect real tools, I built strict boundaries in
+                  from the start:
+                </p>
+                <p>
+                  <strong>Per-agent tool isolation:</strong> Sensitive
+                  connections (like financial tools) are locked to the specific
+                  agent that needs them, so general chat or inbound emails can
+                  never access them.
+                </p>
+                <p>
+                  <strong>Untrusted-input quarantine:</strong> Facts extracted
+                  from external emails or web pages are held for my review
+                  before entering long-term memory, and external messages
+                  can&#x27;t silently create new background agents.
+                </p>
+                <p>
+                  <strong>Approval cards:</strong> Any consequential action-like
+                  submitting an order or executing a trade-pauses for an
+                  explicit Approve/Reject tap.
+                </p>
+                <p>
+                  <strong>Budget visibility:</strong> Daily token usage and
+                  monthly budgets are tracked automatically so 24/7 background
+                  runs never create surprise bills.
+                </p>
+                <p>
+                  <img
+                    src="/images/personal-assistant/usage.jpg?vmw=800"
+                    alt="AI Usage"
+                    width="800"
+                    style="
+                      display: block;
+                      margin-left: auto;
+                      margin-right: auto;
+                      max-width: 100%;
+                      width: 800px;
+                    "
+                    node="[object Object]"
+                  />
+                </p>
+                <h4>Subagents &amp; Trading Agents</h4>
+                <p>
+                  The biggest productivity unlock comes from small, focused
+                  subagents that run on a schedule. These subagents can access
+                  configured MCP servers and built-in tools to automate tasks.
+                  Here is a screenshot of a few subagents I have running:
+                </p>
+                <p>
+                  <img
+                    src="/images/personal-assistant/subagents.jpg?vmw=800"
+                    alt="Subagents"
+                    width="800"
+                    style="
+                      display: block;
+                      margin-left: auto;
+                      margin-right: auto;
+                      max-width: 100%;
+                      width: 800px;
+                    "
+                    node="[object Object]"
+                  />
+                </p>
+                <p>
+                  They proactively send me daily news in the morning, review my
+                  daily transactions against the last 30 days to alert me about
+                  anything unusual or large, remind me about upcoming bills, and
+                  track the credit cards I hold to alert me about expiring
+                  benefits-along with a few other use cases.
+                </p>
+                <p>
+                  Trading agents are a separate class of subagents: they are
+                  isolated to specific allowlisted MCP servers and have
+                  additional constraints around market hours and holidays. I
+                  exclusively use the Robinhood MCP for agentic trades.
+                </p>
+                <p>
+                  <img
+                    src="/images/personal-assistant/tradingagents.jpg?vmw=800"
+                    alt="Trading"
+                    width="800"
+                    style="
+                      display: block;
+                      margin-left: auto;
+                      margin-right: auto;
+                      max-width: 100%;
+                      width: 800px;
+                    "
+                    node="[object Object]"
+                  />
+                </p>
+                <h3>How It Actually Helps</h3>
+                <p>
+                  I have been using this personal agent service for the last few
+                  months now, and it truly has been a productivity boost. Here
+                  is where it makes the biggest day-to-day difference:
+                </p>
+                <h4>Routines, Home &amp; Family</h4>
+                <ul>
+                  <li>
+                    <strong>Nag-mode habit reminders:</strong> It reminds me to
+                    take my multivitamins and supplements, pinging me every 30
+                    minutes on Telegram until I confirm. Often, I see a reminder
+                    and still forget because I&#x27;m caught up in whatever
+                    I&#x27;m doing.
+                  </li>
+                  <li>
+                    <strong>Tasks vs. appointments:</strong> It understands the
+                    difference between a task and an appointment and sends the
+                    right kind of reminder automatically.
+                  </li>
+                  <li>
+                    <strong>Household &amp; family logistics:</strong> It keeps
+                    track of recurring upkeep (replacing air filters, seasonal
+                    gutter cleaning, plant pruning, car washes), upcoming doctor
+                    and dentist appointments, and the kids&#x27; volleyball
+                    schedules.
+                  </li>
+                </ul>
+                <h4>Finances &amp; Perks</h4>
+                <ul>
+                  <li>
+                    <strong>Automatic transaction alerts:</strong> I don&#x27;t
+                    have to manually check transactions across all my accounts;
+                    unusual ones get flagged automatically.
+                  </li>
+                  <li>
+                    <strong>Expiring credit card benefits:</strong> Across my
+                    and my wife&#x27;s cards, benefits expire on monthly,
+                    quarterly, half-yearly, and yearly cycles. The assistant
+                    tracks them and flags each one before it expires.
+                  </li>
+                  <li>
+                    <strong>Agentic Trading:</strong> Automated agentic trading
+                    based on my selected strategies.
+                  </li>
+                </ul>
+                <h4>Frictionless Context &amp; Inbox</h4>
+                <ul>
+                  <li>
+                    <strong>Dedicated email inbox:</strong> Rather than handing
+                    over access to my personal inbox, I simply forward bills and
+                    emails to the assistant&#x27;s own email address so it can
+                    track them and set up reminders automatically.
+                  </li>
+                  <li>
+                    <strong>Durable personal memory:</strong> Based on my
+                    interactions, it stores durable, searchable memories that
+                    are automatically available in every agentic run to improve
+                    context over time.
+                  </li>
+                </ul>
+                <h3>The Cost</h3>
+                <p>
+                  The service itself is very cheap to run: it is deployed on an
+                  <code>e2-micro</code> instance that costs less than $10 a
+                  month, and the data is written to a SQLite file backed up to
+                  GCS daily. The AI usage itself is around $30 a month, with a
+                  large portion of that coming from trading agents that run
+                  hourly. Overall, the whole setup costs me under $40 a month.
+                </p>
+              </div>
+            </main>
+            <aside class="post-sidebar" aria-label="Previous articles">
+              <div class="sidebar-inner">
+                <div class="sidebar-header">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    class="lucide lucide-book-open sidebar-header-icon"
+                    aria-hidden="true"
+                  >
+                    <path d="M12 7v14"></path>
+                    <path
+                      d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"
+                    ></path>
+                  </svg>
+                  <h3>Previous Articles</h3>
+                </div>
+                <div class="sidebar-posts-list">
+                  <a
+                    class="sidebar-post-card"
+                    href="/post/zero-touch-dev/"
+                    data-discover="true"
+                    ><div class="sidebar-post-thumbnail">
+                      <img
+                        src="/images/zero-touch/zero-3.jpeg"
+                        alt="Zero Touch Agent-Powered Development"
+                        loading="lazy"
+                      />
+                    </div>
+                    <div class="sidebar-post-body">
+                      <span class="sidebar-post-date">October 17, 2026</span>
+                      <h4 class="sidebar-post-title">
+                        Zero Touch Agent-Powered Development
+                      </h4>
+                      <p class="sidebar-post-summary">
+                        I tried a fully autonomous, zero-human-touch software
+                        development pipeline using Google Antigravity and Claude
+                        Code agents to build my latest side project.
+                      </p>
+                    </div></a
+                  ><a
+                    class="sidebar-post-card"
+                    href="/post/agy-personal-assistant/"
+                    data-discover="true"
+                    ><div class="sidebar-post-thumbnail">
+                      <img
+                        src="/images/agy-cli/agy-1.jpeg"
+                        alt="My Antigravity CLI-based Personal Assistant"
+                        loading="lazy"
+                      />
+                    </div>
+                    <div class="sidebar-post-body">
+                      <span class="sidebar-post-date">July 12, 2026</span>
+                      <h4 class="sidebar-post-title">
+                        My Antigravity CLI-based Personal Assistant
+                      </h4>
+                      <p class="sidebar-post-summary">
+                        An AI assistant built using the Google Antigravity CLI
+                        to help with daily tasks, proactive reminders, and
+                        automated agentic trading.
+                      </p>
+                    </div></a
+                  ><a
+                    class="sidebar-post-card"
+                    href="/post/my-assistant/"
+                    data-discover="true"
+                    ><div class="sidebar-post-body">
+                      <span class="sidebar-post-date">May 17, 2026</span>
+                      <h4 class="sidebar-post-title">
+                        How I built my own assistant app?
+                      </h4>
+                      <p class="sidebar-post-summary">
+                        I have vibe coded my own assistant app to track bills,
+                        credit card benefits, upcoming travel and more. Here is
+                        how I did it.
+                      </p>
+                    </div></a
+                  >
+                </div>
+                <div class="sidebar-footer">
+                  <a class="sidebar-all-link" href="/" data-discover="true"
+                    ><span>All Articles</span
+                    ><svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="14"
+                      height="14"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      class="lucide lucide-arrow-right"
+                      aria-hidden="true"
+                    >
+                      <path d="M5 12h14"></path>
+                      <path d="m12 5 7 7-7 7"></path></svg
+                  ></a>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </div>
+      <footer class="container footer-container">
+        <p class="footer-text">
+          © 2026 Krishna Thota. My opinions are my own and does not reflect the
+          views of my employer.
+        </p>
+      </footer>
+    </div>
+  </body>
+</html>

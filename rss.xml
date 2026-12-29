@@ -5,9 +5,16 @@
   <link>https://kcthota.com</link>
   <description></description>
   <language>en-us</language>
-  <lastBuildDate>Sun, 18 Oct 2026 03:37:32 GMT</lastBuildDate>
+  <lastBuildDate>Tue, 29 Dec 2026 01:25:50 GMT</lastBuildDate>
   <atom:link href="https://kcthota.com/rss.xml" rel="self" type="application/rss+xml" />
   
+    <item>
+      <title><![CDATA[How I Built My Own Personal Assistant]]></title>
+      <link>https://kcthota.com/post/personal-assistant</link>
+      <guid isPermaLink="true">https://kcthota.com/post/personal-assistant</guid>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
+      <description><![CDATA[The architecture, features, and background agents I set up to automate daily life and boost my productivity]]></description>
+    </item>
     <item>
       <title><![CDATA[Zero Touch Agent-Powered Development]]></title>
       <link>https://kcthota.com/post/zero-touch-dev</link>
