@@ -1,5 +1,5 @@
 ---
-title: "How I Built My Own Personal Assistant"
+title: "How I Built My Own Personal AI Assistant"
 date: "2026-12-28"
 summary: "The architecture, features, and background agents I set up to automate daily life and boost my productivity"
 ---
